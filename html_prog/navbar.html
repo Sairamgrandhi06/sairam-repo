@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation bar</title>
+    <style>
+        .navbar{
+            background-color: aqua;
+            display: flex;
+            justify-content: space-between;
+            padding: 0px;
+            margin:0px;
+        }
+        .navbar {
+            display: flex;
+            padding: 0px;
+        }
+        .navbar li{
+            color: #f7f5f5;
+            list-style-type: none;
+            float: left;
+            padding: 20px;
+            cursor: pointer;
+        }
+        .navbar li:hover{
+            background-color: brown;
+        }
+        .form-container{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+    <ul>
+        <li>Home</li>
+        <li>Contact</li>
+        <li>About</li>
+    </ul>
+    <ul>
+        <li onclick="showform('signupForm')">Signup</li>
+        <li onclick="showform('loginForm')">Login</li>
+    </ul>
+   
+    </div>
+    <!--Sign up form-->
+    <div id="signupForm" class="form-container">
+        <h1>Signup form</h1>
+        <input type="text" placeholder="Enter username">
+        <input type="password" placeholder="Enter password">
+        <input type="email" placeholder="enter email">
+        <button>signup</button>
+    </div>
+    <!--loginform-->
+    <div id="loginForm" class="form-container">
+        <h2>Login form</h2>
+        <input type="text" placeholder="username">
+        <input type="text" placeholder="Password">
+        <button>login</button>
+    </div>
+    <!---defining javascprit function-->
+    <script>
+        function showform(formId){
+        //hide all the opened forms
+        document.querySelectorAll('.form-container').forEach(
+            form => {form.style.display ='none'}
+        );
+        //open specified form
+        document.getElementById(formId).style.display='block';
+        }
+    </script>
+    
+</body>
+</html>
